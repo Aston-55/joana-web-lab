@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JOANA: THE TWENTIES — A Life Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Ambient floating particles layer (stars/sparkles), rendered behind everything -->
+<div class="particle-field" id="particleField" aria-hidden="true"></div>
+
+<!-- Grain overlay for editorial paper texture -->
+<div class="grain-overlay" aria-hidden="true"></div>
+
+<!-- Live region for game notifications / toasts -->
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<!-- Confetti canvas layer for major achievements -->
+<canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+<main id="app" class="app-shell">
+
+  <!-- ================= SCREEN 1: TITLE ================= -->
+  <section class="screen screen-title is-active" id="screen-title" aria-labelledby="titleHeading">
+    <div class="stars-deco" aria-hidden="true">✦ ✧ ✦</div>
+    <div class="title-card glass-panel">
+      <p class="eyebrow">a diary that plays itself</p>
+      <h1 id="titleHeading" class="title-logo">JOANA</h1>
+      <p class="title-sub">THE TWENTIES</p>
+      <p class="title-tag">A life simulator.</p>
+      <p class="title-loading" id="titleLoadingLine">Your life is loading<span class="dots" aria-hidden="true">...</span></p>
+      <button class="btn btn-primary btn-start" id="btnStart" type="button">
+        <span>START GAME</span>
+      </button>
+      <p class="disclaimer">Results may include character development.</p>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 2: CHARACTER CREATION ================= -->
+  <section class="screen screen-create" id="screen-create" aria-labelledby="createHeading">
+    <div class="page-card glass-panel">
+      <p class="eyebrow">chapter zero</p>
+      <h2 id="createHeading" class="page-title">Who are you becoming this year?</h2>
+      <p class="page-lede">Every era needs a name, a mood, and questionable coping mechanisms. Choose yours.</p>
+
+      <form id="createForm">
+        <div class="field-group">
+          <label class="field-label" for="playerName">Your name</label>
+          <input class="text-input" type="text" id="playerName" name="playerName" placeholder="Joana" maxlength="18" autocomplete="off" />
+        </div>
+
+        <fieldset class="field-group">
+          <legend class="field-label">Choose your era</legend>
+          <div class="chip-grid" id="eraGrid" role="radiogroup" aria-label="Choose your era">
+            <!-- eras injected by JS -->
+          </div>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend class="field-label">Current mood</legend>
+          <div class="chip-grid" id="moodGrid" role="radiogroup" aria-label="Choose your current mood">
+            <!-- moods injected by JS -->
+          </div>
+        </fieldset>
+
+        <button class="btn btn-primary btn-block" id="btnBeginLife" type="submit">
+          <span>Begin the Twenties</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 3: MAIN DASHBOARD ================= -->
+  <section class="screen screen-dashboard" id="screen-dashboard" aria-labelledby="dashHeading">
+    <header class="dash-header">
+      <div class="dash-header-top">
+        <div class="dash-identity">
+          <p class="eyebrow" id="dashEra">Soft Girl</p>
+          <h2 id="dashHeading" class="dash-name">Joana</h2>
+        </div>
+        <div class="dash-time glass-chip">
+          <span class="dash-time-month" id="dashMonth">March</span>
+          <span class="dash-time-sep">·</span>
+          <span class="dash-time-age" id="dashAge">Age 27</span>
+        </div>
+      </div>
+      <p class="dash-mood" id="dashMood">Feeling: Hopeful</p>
+    </header>
+
+    <div class="stats-panel glass-panel" aria-label="Life stats">
+      <div class="stat-row" data-stat="money">
+        <div class="stat-label"><span class="stat-icon">✦</span>Money</div>
+        <div class="stat-bar-track"><div class="stat-bar-fill" data-fill="money"></div></div>
+        <div class="stat-value" data-value="money">50</div>
+      </div>
+      <div class="stat-row" data-stat="career">
+        <div class="stat-label"><span class="stat-icon">✦</span>Career</div>
+        <div class="stat-bar-track"><div class="stat-bar-fill" data-fill="career"></div></div>
+        <div class="stat-value" data-value="career">50</div>
+      </div>
+      <div class="stat-row" data-stat="romance">
+        <div class="stat-label"><span class="stat-icon">✦</span>Romance</div>
+        <div class="stat-bar-track"><div class="stat-bar-fill" data-fill="romance"></div></div>
+        <div class="stat-value" data-value="romance">50</div>
+      </div>
+      <div class="stat-row" data-stat="sanity">
+        <div class="stat-label"><span class="stat-icon">✦</span>Sanity</div>
+        <div class="stat-bar-track"><div class="stat-bar-fill" data-fill="sanity"></div></div>
+        <div class="stat-value" data-value="sanity">50</div>
+      </div>
+      <div class="stat-row" data-stat="adventure">
+        <div class="stat-label"><span class="stat-icon">✦</span>Adventure</div>
+        <div class="stat-bar-track"><div class="stat-bar-fill" data-fill="adventure"></div></div>
+        <div class="stat-value" data-value="adventure">50</div>
+      </div>
+      <div class="stat-row" data-stat="mce">
+        <div class="stat-label"><span class="stat-icon">✦</span>Main Character Energy</div>
+        <div class="stat-bar-track"><div class="stat-bar-fill" data-fill="mce"></div></div>
+        <div class="stat-value" data-value="mce">50</div>
+      </div>
+    </div>
+
+    <div class="objective-card glass-chip">
+      <p class="objective-label">Today's objective</p>
+      <p class="objective-text" id="objectiveText">Survive the morning. Emotionally.</p>
+    </div>
+
+    <button class="btn btn-primary btn-block" id="btnBeginDay" type="button">
+      <span>Continue the story</span>
+    </button>
+
+    <p class="day-counter" id="dayCounter">Day 1 of 24</p>
+  </section>
+
+  <!-- ================= SCREEN 4: EVENT / STORY SCREEN (shared for daily, romance, career, money, adventure, reflection) ================= -->
+  <section class="screen screen-event" id="screen-event" aria-labelledby="eventTitle">
+    <div class="event-card glass-panel">
+      <p class="eyebrow" id="eventEyebrow">today's chapter</p>
+      <h2 id="eventTitle" class="event-title">Event Title</h2>
+
+      <div class="event-body" id="eventBody">
+        <p class="event-text typewriter" id="eventText"></p>
+      </div>
+
+      <div class="event-choices" id="eventChoices" role="group" aria-label="Your choices">
+        <!-- choices injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 5: END OF DAY SUMMARY ================= -->
+  <section class="screen screen-endofday" id="screen-endofday" aria-labelledby="eodDateLabel">
+    <div class="page-card glass-panel">
+      <p class="eyebrow">end of day</p>
+      <h2 id="eodDateLabel" class="page-title">Day 1 — March</h2>
+      <p class="page-lede" id="eodFlavor">You survived. Barely. Elegantly.</p>
+
+      <div class="eod-changes" id="eodChanges">
+        <!-- stat deltas injected by JS -->
+      </div>
+
+      <button class="btn btn-primary btn-block" id="btnNextDay" type="button">
+        <span>Continue to tomorrow</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 6: FINAL ENDING ================= -->
+  <section class="screen screen-ending" id="screen-ending" aria-labelledby="endingHeading">
+    <div class="stars-deco" aria-hidden="true">✦ ✧ ✦</div>
+    <div class="ending-card glass-panel">
+      <p class="eyebrow">the twenties, concluded</p>
+      <h2 class="ending-name" id="endingName">The Main Character</h2>
+      <p class="ending-quote" id="endingQuote">"You didn't win the game. You became the person playing it."</p>
+
+      <div class="ending-stats" id="endingStats">
+        <!-- final stat recap injected by JS -->
+      </div>
+
+      <div class="ending-actions">
+        <button class="btn btn-secondary" id="btnPlayAgain" type="button"><span>Live it again</span></button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
