@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Room Preview — Soft Luxury Edit</title>
+<style>
+  :root{
+    --cream:#F3EEE6;
+    --wall:#EFE7D8;
+    --wall-shadow:#E4DAC6;
+    --tile:#E3D6BE;
+    --tile-line:#D2C2A2;
+    --wood:#8B6F52;
+    --wood-dark:#5f4c37;
+    --charcoal:#1C1A18;
+    --curtain:#4B4B4E;
+    --curtain-sheer:#D9D5CC;
+    --ink:#2B2620;
+    --line: rgba(28,26,24,0.14);
+
+    /* swapped per option */
+    --bedding:#F2ECDF;
+    --pillow-1:#EFE7D6;
+    --pillow-2:#E4D8C2;
+    --lumbar:#C9BCAA;
+    --throw:#E8E1D2;
+    --rug:#D9C9A8;
+    --rug-line:#B79F73;
+    --lamp-shade:#2B2620;
+    --accent-label: var(--wood);
+  }
+
+  [data-option="navy"]{
+    --pillow-2:#D9D2C2;
+    --lumbar:#232D45;
+    --throw:#1C1A18;
+    --rug:#CFC5B4;
+    --rug-line:#8B8578;
+    --lamp-shade:#1C1A18;
+    --accent-label:#232D45;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:#EDE7DB;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    min-height:100vh;
+  }
+
+  .page{
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 40px 24px 70px;
+  }
+
+  header{
+    text-align:center;
+    margin-bottom: 28px;
+  }
+
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:0.2em;
+    font-size:11px;
+    color: var(--wood);
+    margin:0 0 10px;
+  }
+
+  h1{
+    font-family: Georgia, serif;
+    font-weight:400;
+    font-size: clamp(26px,5vw,38px);
+    margin: 0 0 8px;
+  }
+
+  .sub{
+    font-size:13.5px;
+    color: rgba(43,38,32,0.65);
+    max-width: 460px;
+    margin: 0 auto;
+    line-height:1.5;
+  }
+
+  /* Toggle */
+  .toggle-wrap{
+    display:flex;
+    justify-content:center;
+    margin: 28px 0 34px;
+  }
+
+  .toggle{
+    display:inline-flex;
+    background:#fff;
+    border-radius:999px;
+    padding:4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    gap:2px;
+  }
+
+  .toggle button{
+    font-family:inherit;
+    font-size:13px;
+    letter-spacing:0.02em;
+    border:none;
+    background:transparent;
+    padding:10px 20px;
+    border-radius:999px;
+    cursor:pointer;
+    color: rgba(43,38,32,0.55);
+    transition: all .25s ease;
+  }
+
+  .toggle button.active{
+    background: var(--charcoal);
+    color:#fff;
+  }
+
+  /* Scene */
+  .scene-card{
+    background:#fff;
+    border-radius: 6px;
+    padding: 26px;
+    box-shadow: 0 4px 24px rgba(28,26,24,0.09);
+  }
+
+  svg{ display:block; width:100%; height:auto; }
+
+  .caption{
+    text-align:center;
+    margin-top:18px;
+    font-size:13px;
+    color: rgba(43,38,32,0.6);
+  }
+
+  .caption b{
+    color: var(--accent-label);
+    font-weight: 600;
+  }
+
+  .legend{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap: 10px 22px;
+    margin-top: 22px;
+    font-size: 12px;
+    color: rgba(43,38,32,0.65);
+  }
+
+  .legend span{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+  }
+
+  .dot{
+    width:9px;height:9px;border-radius:50%;
+    display:inline-block;
+  }
+
+  footer{
+    text-align:center;
+    margin-top:38px;
+    font-size:11.5px;
+    color: rgba(43,38,32,0.45);
+  }
+
+  @media (max-width:560px){
+    .scene-card{ padding:14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header>
+    <p class="eyebrow">Room Preview</p>
+    <h1>Two directions, same room</h1>
+    <p class="sub">A stylized layout of your actual bed wall — window placement, headboard, and curtains kept true to your space — shown in both pillow directions we discussed.</p>
+  </header>
+
+  <div class="toggle-wrap">
+    <div class="toggle">
+      <button id="btn-tonal" class="active">Tonal (cream + taupe)</button>
+      <button id="btn-navy">Navy accent</button>
+    </div>
+  </div>
+
+  <div class="scene-card">
+    <svg id="scene" data-option="tonal" viewBox="0 0 960 620" xmlns="http://www.w3.org/2000/svg">
+
+      <!-- WALL -->
+      <rect x="0" y="0" width="960" height="500" fill="var(--wall)"/>
+      <rect x="0" y="0" width="960" height="500" fill="var(--wall-shadow)" opacity="0.35"/>
+      <rect x="0" y="0" width="960" height="500" fill="url(#wallVignette)"/>
+
+      <!-- FLOOR -->
+      <rect x="0" y="500" width="960" height="120" fill="var(--tile)"/>
+      <g stroke="var(--tile-line)" stroke-width="1.5" opacity="0.7">
+        <line x1="0" y1="530" x2="960" y2="530"/>
+        <line x1="0" y1="562" x2="960" y2="562"/>
+        <line x1="0" y1="594" x2="960" y2="594"/>
+        <line x1="80" y1="500" x2="10" y2="620"/>
+        <line x1="240" y1="500" x2="200" y2="620"/>
+        <line x1="400" y1="500" x2="390" y2="620"/>
+        <line x1="560" y1="500" x2="580" y2="620"/>
+        <line x1="720" y1="500" x2="770" y2="620"/>
+        <line x1="880" y1="500" x2="960" y2="600"/>
+      </g>
+
+      <!-- LEFT CURTAIN + WINDOW -->
+      <g>
+        <rect x="18" y="70" width="180" height="380" fill="#F7F4EC" opacity="0.5"/>
+        <rect x="10" y="66" width="196" height="6" rx="3" fill="#3A3A3C"/>
+        <path d="M20 70 q14 190 -4 380 l60 0 q-16 -190 2 -380 z" fill="var(--curtain)"/>
+        <path d="M180 70 q16 190 2 380 l40 0 q4 -190 -6 -380 z" fill="var(--curtain)"/>
+        <g opacity="0.55">
+          <rect x="90" y="90" width="6" height="350" fill="var(--curtain-sheer)"/>
+          <rect x="108" y="90" width="6" height="350" fill="var(--curtain-sheer)"/>
+          <rect x="126" y="90" width="6" height="350" fill="var(--curtain-sheer)"/>
+        </g>
+      </g>
+
+      <!-- RIGHT CURTAIN + WINDOW -->
+      <g>
+        <rect x="760" y="70" width="180" height="380" fill="#F7F4EC" opacity="0.5"/>
+        <rect x="754" y="66" width="196" height="6" rx="3" fill="#3A3A3C"/>
+        <path d="M764 70 q14 190 -4 380 l60 0 q-16 -190 2 -380 z" fill="var(--curtain)"/>
+        <path d="M924 70 q16 190 2 380 l40 0 q4 -190 -6 -380 z" fill="var(--curtain)"/>
+        <g opacity="0.55">
+          <rect x="834" y="90" width="6" height="350" fill="var(--curtain-sheer)"/>
+          <rect x="852" y="90" width="6" height="350" fill="var(--curtain-sheer)"/>
+          <rect x="870" y="90" width="6" height="350" fill="var(--curtain-sheer)"/>
+        </g>
+      </g>
+
+      <!-- CEILING FAN (small, top center, matches your room) -->
+      <g transform="translate(480,40)" opacity="0.85">
+        <line x1="0" y1="0" x2="0" y2="16" stroke="#B9AF9C" stroke-width="2"/>
+        <ellipse cx="0" cy="16" rx="7" ry="4" fill="#C9BFA9"/>
+        <ellipse cx="-46" cy="24" rx="34" ry="6" fill="#D8CFBB"/>
+        <ellipse cx="46" cy="24" rx="34" ry="6" fill="#D8CFBB"/>
+      </g>
+
+      <!-- WARDROBE (left, wood) -->
+      <g transform="translate(206,150)">
+        <rect x="0" y="0" width="150" height="350" fill="var(--wood)"/>
+        <rect x="0" y="0" width="150" height="350" fill="var(--wood-dark)" opacity="0.15"/>
+        <line x1="75" y1="0" x2="75" y2="350" stroke="var(--wood-dark)" stroke-width="2"/>
+        <line x1="0" y1="180" x2="150" y2="180" stroke="var(--wood-dark)" stroke-width="2"/>
+        <rect x="34" y="90" width="8" height="26" rx="3" fill="#D8CFBB"/>
+        <rect x="108" y="90" width="8" height="26" rx="3" fill="#D8CFBB"/>
+        <rect x="34" y="250" width="8" height="26" rx="3" fill="#D8CFBB"/>
+        <rect x="108" y="250" width="8" height="26" rx="3" fill="#D8CFBB"/>
+      </g>
+
+      <!-- NIGHTSTAND (right of bed) -->
+      <g transform="translate(700,330)">
+        <rect x="0" y="30" width="86" height="80" fill="var(--charcoal)"/>
+        <rect x="0" y="30" width="86" height="10" fill="#000" opacity="0.15"/>
+        <rect x="30" y="118" width="6" height="34" fill="#0f0e0d"/>
+        <rect x="50" y="118" width="6" height="34" fill="#0f0e0d"/>
+        <!-- lamp -->
+        <rect x="38" y="-6" width="8" height="34" fill="#3a3733"/>
+        <path d="M20 -6 L64 -6 L54 -38 L30 -38 Z" fill="var(--lamp-shade)"/>
+      </g>
+
+      <!-- HEADBOARD -->
+      <g transform="translate(300,190)">
+        <rect x="0" y="0" width="380" height="150" rx="14" fill="var(--charcoal)"/>
+        <g stroke="#000" stroke-opacity="0.35" stroke-width="1.5">
+          <line x1="28" y1="10" x2="28" y2="140"/>
+          <line x1="60" y1="6" x2="60" y2="144"/>
+          <line x1="92" y1="10" x2="92" y2="140"/>
+          <line x1="124" y1="6" x2="124" y2="144"/>
+          <line x1="156" y1="10" x2="156" y2="140"/>
+          <line x1="188" y1="4" x2="188" y2="146"/>
+          <line x1="220" y1="10" x2="220" y2="140"/>
+          <line x1="252" y1="6" x2="252" y2="144"/>
+          <line x1="284" y1="10" x2="284" y2="140"/>
+          <line x1="316" y1="6" x2="316" y2="144"/>
+          <line x1="348" y1="10" x2="348" y2="140"/>
+        </g>
+      </g>
+
+      <!-- BED BASE -->
+      <g transform="translate(280,330)">
+        <rect x="0" y="0" width="420" height="120" rx="8" fill="var(--charcoal)"/>
+        <rect x="0" y="0" width="420" height="16" fill="#000" opacity="0.18"/>
+        <rect x="10" y="118" width="8" height="26" fill="#000"/>
+        <rect x="402" y="118" width="8" height="26" fill="#000"/>
+      </g>
+
+      <!-- DUVET -->
+      <path d="M270 300 q150 -26 300 0 l14 90 q-164 30 -328 0 z" fill="var(--bedding)"/>
+      <g stroke="#00000010" stroke-width="1">
+        <path d="M300 302 q120 -18 240 0" fill="none"/>
+      </g>
+
+      <!-- PILLOWS: 2 euro shams behind -->
+      <rect x="316" y="222" width="92" height="78" rx="14" fill="var(--pillow-2)"/>
+      <rect x="416" y="218" width="92" height="82" rx="14" fill="var(--pillow-2)"/>
+      <rect x="512" y="222" width="92" height="78" rx="14" fill="var(--pillow-2)"/>
+
+      <!-- sleeping pillows -->
+      <rect x="332" y="248" width="110" height="66" rx="16" fill="var(--pillow-1)"/>
+      <rect x="482" y="248" width="110" height="66" rx="16" fill="var(--pillow-1)"/>
+
+      <!-- lumbar accent pillows -->
+      <rect x="392" y="284" width="140" height="46" rx="20" fill="var(--lumbar)"/>
+
+      <!-- throw at foot -->
+      <path d="M282 356 q160 26 322 -2 l0 42 q-162 30 -322 2 z" fill="var(--throw)"/>
+
+      <!-- RUG -->
+      <ellipse cx="480" cy="560" rx="330" ry="42" fill="var(--rug)"/>
+      <ellipse cx="480" cy="560" rx="330" ry="42" fill="none" stroke="var(--rug-line)" stroke-width="2" opacity="0.6"/>
+      <ellipse cx="480" cy="560" rx="280" ry="34" fill="none" stroke="var(--rug-line)" stroke-width="1.4" opacity="0.5"/>
+
+      <!-- laptop cord tucked (small nod to the fix) -->
+      <path d="M700 420 q30 30 10 90" stroke="#00000022" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+      <defs>
+        <radialGradient id="wallVignette" cx="50%" cy="20%" r="80%">
+          <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+          <stop offset="100%" stop-color="#000" stop-opacity="0.08"/>
+        </radialGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <p class="caption" id="caption"><b>Tonal option —</b> ivory + taupe pillows, cream throw, warm jute rug. Calm, hotel-soft.</p>
+
+  <div class="legend" id="legend"></div>
+
+  <footer>Layout mirrors your room: bed centered between two windows, black channel headboard, wood wardrobe left, dark nightstand right.</footer>
+</div>
+
+<script>
+  const svg = document.getElementById('scene');
+  const btnTonal = document.getElementById('btn-tonal');
+  const btnNavy = document.getElementById('btn-navy');
+  const caption = document.getElementById('caption');
+  const legend = document.getElementById('legend');
+
+  const legendData = {
+    tonal: [
+      ['#EFE7D6','Euro sham — ivory linen'],
+      ['#E4D8C2','Euro sham — oat linen'],
+      ['#F2ECDF','Sleeping pillows — white'],
+      ['#C9BCAA','Lumbar — taupe boucle'],
+      ['#E8E1D2','Throw — chunky knit'],
+      ['#D9C9A8','Rug — jute']
+    ],
+    navy: [
+      ['#EFE7D6','Euro sham — ivory linen'],
+      ['#D9D2C2','Euro sham — oat linen'],
+      ['#F2ECDF','Sleeping pillows — white'],
+      ['#232D45','Lumbar — navy velvet'],
+      ['#1C1A18','Throw — charcoal knit'],
+      ['#CFC5B4','Rug — warm neutral']
+    ]
+  };
+
+  function renderLegend(key){
+    legend.innerHTML = legendData[key].map(
+      ([c,l]) => `<span><i class="dot" style="background:${c}"></i>${l}</span>`
+    ).join('');
+  }
+
+  function setOption(key){
+    svg.setAttribute('data-option', key);
+    btnTonal.classList.toggle('active', key==='tonal');
+    btnNavy.classList.toggle('active', key==='navy');
+    caption.innerHTML = key==='tonal'
+      ? '<b>Tonal option —</b> ivory + taupe pillows, cream throw, warm jute rug. Calm, hotel-soft.'
+      : '<b>Navy accent option —</b> ivory base with a navy velvet lumbar + charcoal throw for more depth and contrast.';
+    renderLegend(key);
+  }
+
+  btnTonal.addEventListener('click', () => setOption('tonal'));
+  btnNavy.addEventListener('click', () => setOption('navy'));
+
+  renderLegend('tonal');
+</script>
+
+</body>
+</html>
